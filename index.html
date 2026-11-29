@@ -1,0 +1,75 @@
+<!-- ... existing code ... -->
+                        <!-- Código de ingreso corto -->
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-900 mb-1">Código de ingreso corto (para ingresar arriba en la página):</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="survey-code-input" readonly class="flex-grow px-3.5 py-2 bg-white border border-emerald-300 rounded-lg text-sm text-slate-900 font-mono font-bold tracking-wider focus:outline-none">
+                                <button type="button" id="btn-copy-code" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg transition-colors shrink-0 flex items-center justify-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    <span>Copiar Código</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- URL completa -->
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-900 mb-1">Enlace URL de tu página:</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="survey-url-input" readonly class="flex-grow px-3 py-2 bg-white border border-emerald-300 rounded-lg text-xs text-slate-700 font-mono focus:outline-none">
+                                <button type="button" id="btn-copy-url" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors shrink-0 flex items-center justify-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                                    </svg>
+                                    <span>Copiar URL</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Botón copiar invitación lista para WhatsApp -->
+                        <div class="pt-1">
+                            <button type="button" id="btn-copy-invite" class="w-full py-2.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                </svg>
+                                <span>Copiar mensaje de invitación para WhatsApp (Link + Código)</span>
+                            </button>
+                            <p class="text-[11px] text-emerald-800/80 mt-1.5 text-center">
+                                Nota: En Google Sites, tus amigos deben entrar al link y pegar el código arriba de todo.
+                            </p>
+                        </div>
+                    </div>
+<!-- ... existing code ... -->
+            btnCopyCode: document.getElementById('btn-copy-code'),
+            surveyUrlInput: document.getElementById('survey-url-input'),
+            btnCopyUrl: document.getElementById('btn-copy-url'),
+            btnCopyInvite: document.getElementById('btn-copy-invite'),
+            btnEnterSurvey: document.getElementById('btn-enter-survey'),
+<!-- ... existing code ... -->
+        function checkUrlForSurvey() {
+            const hash = window.location.hash;
+            if (hash && hash.toLowerCase().includes('encuesta=')) {
+                const codeFromHash = hash.split(/encuesta=/i)[1].split('&')[0];
+                return joinSurveyRealtime(codeFromHash);
+            }
+            const params = new URLSearchParams(window.location.search);
+            const codeFromQuery = params.get('encuesta') || params.get('codigo');
+            if (codeFromQuery) {
+                return joinSurveyRealtime(codeFromQuery);
+            }
+            return false;
+        }
+<!-- ... existing code ... -->
+            DOM.btnCopyUrl.addEventListener('click', () => {
+                copyTextToClipboard(appState.surveyUrl, 'Enlace URL');
+            });
+
+            DOM.btnCopyInvite.addEventListener('click', () => {
+                const cleanSiteUrl = getCleanPublicBaseUrl();
+                const inviteText = `¡Hola! Armé la encuesta para coordinar nuestro próximo ensayo.\n\n1. Entra acá: ${cleanSiteUrl}\n2. Ingresa este código arriba de todo: *${appState.surveyCode}*\n3. Selecciona tu nombre y carga tus horarios libres.`;
+                copyTextToClipboard(inviteText, 'Mensaje de invitación');
+            });
+
+            DOM.btnCopyCodeWorkspace.addEventListener('click', () => {
+<!-- ... existing code ... -->
